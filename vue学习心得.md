@@ -154,3 +154,25 @@ Vue.component('blog-post', {
     author: Person
   }
 })
+
+6.v-model的使用
+v-model默认利用名为value的prop和input事件
+但是像，单选框、复选框这些东西，可以利用model自定义需要的prop。
+
+Vue.component('base-checkbox', {
+ model: {
+  prop: 'checked',
+  event: 'change',
+ },
+ props: {
+  checked: Boolean,
+ },
+ template: 
+  <input
+   type="checkbox"
+   v-bind:checked="checked"
+   v-on:change="$emit('change', $event.target.checked)"
+  />
+});
+
+现在可以使用了，<base-checkbox v-model="lovingVue"></base-checkbox>
