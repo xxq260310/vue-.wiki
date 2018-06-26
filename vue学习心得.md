@@ -176,3 +176,64 @@ Vue.component('base-checkbox', {
 });
 
 现在可以使用了，<base-checkbox v-model="lovingVue"></base-checkbox>
+
+7.vue最佳实践
+为组件样式设置作用域，三种方案：
+  1、设置scoped，代表这个样式文件只在当前vue实例组件上生效
+    <template>
+  <button class="button button-close">X</button>
+</template>
+
+<!-- 使用 `scoped` 特性 -->
+<style scoped>
+.button {
+  border: none;
+  border-radius: 2px;
+}
+
+.button-close {
+  background-color: red;
+}
+</style>
+  2、设置css module
+  <template>
+  <button :class="[$style.button, $style.buttonClose]">X</button>
+</template>
+
+<!-- 使用 CSS Modules -->
+<style module>
+.button {
+  border: none;
+  border-radius: 2px;
+}
+
+.buttonClose {
+  background-color: red;
+}
+</style>
+  3、设置BEM
+<template>
+  <button class="c-Button c-Button--close">X</button>
+</template>
+
+<!-- 使用 BEM 约定 -->
+<style>
+.c-Button {
+  border: none;
+  border-radius: 2px;
+}
+
+.c-Button--close {
+  background-color: red;
+}
+</style>
+
+8. 单文件组件文件的大小写
+ 要么全部是大写
+要么全部用-分隔，小写
+components/
+|- MyComponent.vue
+
+components/
+|- my-component.vue
+
